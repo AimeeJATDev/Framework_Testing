@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'summary.dart';
 
+
 void main() {
   runApp(const MainApp());
 }
@@ -83,7 +84,25 @@ class _ArticleViewState extends State<ArticleView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Wikipedia Flutter')),
-      body: const Center(child: Text('Loading...')),
+      body: ListenableBuilder(
+        listenable: viewModel,
+        builder: (context, child) {
+          return switch ((
+            viewModel.isLoading,
+            viewModel.summary,
+            viewModel.error,
+          )) {
+            (true, _, _) => const CircularProgressIndicator(),
+            (_, _, final Exception e) => Text('Error: $e'),
+            (_, final Summary? summary, _) => ArticlePage(
+              summary: summary, 
+              nextArticleCallback: viewModel.fetchArticle,
+            ),
+            _ => const Text('Something went wrong!'),
+          };
+        }
+      )
     );
   }
 }
+
