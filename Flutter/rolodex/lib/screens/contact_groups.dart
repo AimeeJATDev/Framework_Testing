@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 import '../data/contact_group.dart';
+import '../data/contact.dart';
 import '../main.dart';
 
 class ContactGroupsPage extends StatelessWidget {
@@ -32,14 +33,28 @@ class _ContactGroupsView extends StatelessWidget {
           const CupertinoSliverNavigationBar(largeTitle: Text('Lists')),
           SliverFillRemaining(
             child: ValueListenableBuilder<List<ContactGroup>>(
-              valueListenable: contactGroupsModel.listsNotifier, 
+              valueListenable: contactGroupsModel.listsNotifier,
               builder: (context, contactLists, child) {
+                const groupIcon = Icon(
+                  CupertinoIcons.group,
+                  weight: 900,
+                  size: 32,
+                );
+
+                const pairIcon = Icon(
+                  CupertinoIcons.person_2,
+                  weight: 900,
+                  size: 24,
+                );
+
                 return CupertinoListSection.insetGrouped(
                   header: const Text('iPhone'),
                   children: [
                     for (final ContactGroup contactList in contactLists) 
                       CupertinoListTile(
+                        leading: contactList.id == 0 ? groupIcon : pairIcon,
                         title: Text(contactList.label),
+                        trailing: _buildTrailing(contactList.contacts, context),
                         onTap: () => onListSelected(contactList),
                       )
                   ]
@@ -50,5 +65,22 @@ class _ContactGroupsView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildTrailing(List<Contact> contacts, BuildContext context) {
+    final TextStyle style = CupertinoTheme.of(context).textTheme.textStyle
+    .copyWith(color: CupertinoColors.systemGrey); 
+
+    return Row(
+      mainAxisSize: MainAxisSize.min, 
+      children: [
+        Text(contacts.length.toString(), style: style),
+        const Icon(
+          CupertinoIcons.forward, 
+          color: CupertinoColors.systemGrey3,
+          size: 18,
+        ),
+      ],
+    ); 
   }
 }
