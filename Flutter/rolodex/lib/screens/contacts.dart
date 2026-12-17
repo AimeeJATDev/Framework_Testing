@@ -32,6 +32,8 @@ class _ContactListView extends StatelessWidget {
         builder: (context, contactLists, child) {
           final contactList = contactGroupsModel.findContactList(listId);
 
+          final contacts = contactList.alphabetizedContacts;
+
           return CustomScrollView(
             slivers: [
               CupertinoSliverNavigationBar.search(
@@ -41,14 +43,20 @@ class _ContactListView extends StatelessWidget {
                   suffixMode: OverlayVisibilityMode.always,
                 ),
               ),
-              SliverFillRemaining(
-                child: Center(
-                  child: Text('${contactList.contacts.length} contacts in ${contactList.label}'),
-                ),
-              )
-            ]
+              SliverList.list(
+                children: [
+                  const SizedBox(height: 20),
+                  ...contacts.keys.map(
+                    (initial) => ContactListSection(
+                      lastInitial: initial, 
+                      contacts: contacts[initial]!,
+                    ),
+                  ),
+                ] 
+              ),
+            ],
           );
-        }
+        },
       )
     );
   }
