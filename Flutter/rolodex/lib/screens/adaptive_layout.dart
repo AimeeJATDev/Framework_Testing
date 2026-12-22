@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:rolodex/screens/contact_groups.dart';
 
 import 'contacts.dart';
 
@@ -30,7 +31,7 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> {
             if (isLargeScreen) {
                 return _buildLargeScreenLayout();
             } else {
-                return const ContactListsPage(listId: 0);          
+                return const ContactGroupsPage();        
             }  
         },
     );
