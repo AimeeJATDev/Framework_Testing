@@ -87,3 +87,22 @@ class _ContactGroupsView extends StatelessWidget {
     ); 
   }
 }
+
+class ContactGroupsSidebar extends StatelessWidget {
+  const ContactGroupsSidebar({
+    super.key,
+    required this.selectedListId,
+    required this.onListSelected, 
+  });
+
+  final int selectedListId;
+  final void Function(int) onListSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ContactGroupsView(
+      selectedListId: selectedListId, 
+      onListSelected: (list) => onListSelected(list.id),
+    );
+  }
+}
