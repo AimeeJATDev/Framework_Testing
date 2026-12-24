@@ -11,6 +11,7 @@ class ContactGroupsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _ContactGroupsView(
+      selectedListId: null,
       onListSelected: (list) => Navigator.of(context).push(
         CupertinoPageRoute<void>(
           title: list.title,

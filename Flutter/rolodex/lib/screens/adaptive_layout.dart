@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:rolodex/screens/contact_groups.dart';
 
+import 'contact_groups.dart';
 import 'contacts.dart';
 
 
@@ -43,9 +43,15 @@ class _AdaptiveLayoutState extends State<AdaptiveLayout> {
       child: SafeArea(
         child: Row(
           children: [
-            const SizedBox(width: 320, child: Text('Sidebar Placeholder')),
+            SizedBox(
+              width: 320, 
+              child: ContactGroupsSidebar(
+                selectedListId: selectedListId, 
+                onListSelected: _onContactListSelected,
+              )
+            ),
             Container(width: 1, color: CupertinoColors.separator),
-            const Expanded(child: Text('Detail Placeholder')),
+            Expanded(child: ContactListDetail(listId: selectedListId)),
           ],
         ),
       ),
